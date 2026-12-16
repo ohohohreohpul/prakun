@@ -72,13 +72,10 @@ const BenefitsSection = () => {
                 className="flex-shrink-0 w-72 md:w-80 group snap-start"
               >
                 <div className="relative rounded-3xl overflow-hidden bg-[#E5E2DD] aspect-[3/4] mb-5 shadow-lg shadow-black/5 transition-shadow duration-500 group-hover:shadow-2xl group-hover:shadow-black/10">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={benefit.image}
                     alt={benefit.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    onError={(e) => {
-                      e.target.src = 'https://customer-assets.emergentagent.com/job_ac9fa09c-ab26-447d-aeb4-5da562c35d15/artifacts/sg5qkt1c_default-fallback-image.png';
-                    }}
                   />
                   {/* Glassmorphism Card Overlay */}
                   <div className="absolute inset-x-0 bottom-0 p-5">

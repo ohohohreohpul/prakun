@@ -53,9 +53,6 @@ const StudioLocations = () => {
                     src={studio.image}
                     alt={studio.name}
                     className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.target.src = 'https://customer-assets.emergentagent.com/job_ac9fa09c-ab26-447d-aeb4-5da562c35d15/artifacts/sg5qkt1c_default-fallback-image.png';
-                    }}
                   />
                   {/* Rating Badge */}
                   <motion.div
@@ -76,7 +73,7 @@ const StudioLocations = () => {
                     initial={{ opacity: 0 }}
                     animate={isInView ? { opacity: 1 } : {}}
                     transition={{ duration: 0.6, delay: 0.4 }}
-                    src="https://customer-assets.emergentagent.com/job_newsoul-replica/artifacts/0gkkkubd_pklogo.png" 
+                    src="/img/prakun-logo-lotus.webp" 
                     alt="Prakun Logo" 
                     className="h-12 w-auto object-contain mb-6"
                   />

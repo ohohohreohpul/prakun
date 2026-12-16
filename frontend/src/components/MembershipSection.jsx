@@ -12,7 +12,7 @@ const MembershipSection = () => {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=1920&h=1080&fit=crop')`,
+          backgroundImage: `url('/img/service-aromaoel-massage.webp')`,
         }}
       >
         <div className="absolute inset-0 bg-[#1a1a1a]/85" />
@@ -91,13 +91,10 @@ const MembershipSection = () => {
               {/* Glass Frame */}
               <div className="absolute -inset-4 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10" />
               <div className="relative rounded-2xl overflow-hidden aspect-square shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800&h=800&fit=crop"
+                <img loading="lazy" decoding="async"
+                  src="/img/service-hot-stone-massage-800.webp"
                   alt="Wellness Paket"
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.src = 'https://customer-assets.emergentagent.com/job_ac9fa09c-ab26-447d-aeb4-5da562c35d15/artifacts/sg5qkt1c_default-fallback-image.png';
-                  }}
                 />
               </div>
               {/* Floating Badge */}
