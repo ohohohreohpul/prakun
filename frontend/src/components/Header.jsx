@@ -3,9 +3,15 @@ import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from './ui/button';
 import { servicesDetailed, serviceCategories } from '../data/mockData';
+import PromoBar from './PromoBar';
+import { PROMO, PROMO_BAR_HEIGHT, isPromoActive } from '../data/promo';
+
+const PROMO_DISMISSED_KEY = `promoDismissed:${PROMO.id}`;
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const [isPromoVisible, setIsPromoVisible] = useState(isPromoActive());
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
@@ -15,10 +21,25 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      setScrollY(window.scrollY);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    // Re-check at runtime: the page may be older than the promo end date, or the visitor closed the bar.
+    if (!isPromoActive() || sessionStorage.getItem(PROMO_DISMISSED_KEY)) setIsPromoVisible(false);
+  }, []);
+
+  const closePromo = () => {
+    sessionStorage.setItem(PROMO_DISMISSED_KEY, '1');
+    setIsPromoVisible(false);
+  };
+
+  // The bar sits in the page flow; keep the fixed header just below it until it has scrolled away.
+  const headerTop = isPromoVisible ? Math.max(0, PROMO_BAR_HEIGHT - scrollY) : 0;
 
   const handleMegaMenuEnter = () => {
     if (megaMenuTimeoutRef.current) clearTimeout(megaMenuTimeoutRef.current);
@@ -49,11 +70,14 @@ const Header = () => {
     : 'text-white';
 
   return (
+    <>
+    {isPromoVisible && <PromoBar onClose={closePromo} />}
     <motion.header
+      style={{ top: headerTop }}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed left-0 right-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
         isScrolled || isMegaMenuOpen || isResourcesOpen
           ? 'bg-[#1a1a1a]/95 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-[#C4A77D]/50' 
           : 'bg-transparent'
@@ -428,6 +452,7 @@ const Header = () => {
         )}
       </AnimatePresence>
     </motion.header>
+    </>
   );
 };
 
