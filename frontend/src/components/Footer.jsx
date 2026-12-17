@@ -46,7 +46,7 @@ const Footer = () => {
             <img width="500" height="113" decoding="async" 
               src="/img/prakun-logo.webp" 
               alt="Prakun Thai Massage" 
-              className="h-14 mb-6 brightness-0 invert"
+              className="h-14 w-auto mb-6 brightness-0 invert"
             />
             <p className="text-white/60 mb-6 max-w-xs leading-relaxed">
               Professionelle Thai-Massage im Herzen von Hamburg. Mit Wärme, Respekt und Sorgfalt seit 2012.

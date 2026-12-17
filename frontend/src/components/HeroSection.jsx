@@ -26,31 +26,6 @@ const HeroSection = () => {
       {/* Animated Gradient Overlay */}
       <div className="absolute inset-0 bg-black/30" />
 
-      {/* Floating Glass Elements */}
-      <motion.div
-        animate={{ 
-          y: [0, -20, 0],
-          rotate: [0, 5, 0]
-        }}
-        transition={{ 
-          duration: 6,
-          repeat: Infinity,
-          ease: 'easeInOut'
-        }}
-        className="absolute top-1/4 right-[10%] w-32 h-32 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 hidden lg:block"
-      />
-      <motion.div
-        animate={{ 
-          y: [0, 20, 0],
-          rotate: [0, -5, 0]
-        }}
-        transition={{ 
-          duration: 8,
-          repeat: Infinity,
-          ease: 'easeInOut'
-        }}
-        className="absolute bottom-1/3 right-[20%] w-20 h-20 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 hidden lg:block"
-      />
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-40">
