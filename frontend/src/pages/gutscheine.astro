@@ -6,6 +6,9 @@ import GiftBestsellers from '../components/GiftBestsellers';
 import Footer from '../components/Footer';
 import FloatingPhoneBubble from '../components/FloatingPhoneBubble';
 import { localBusinessSchema, breadcrumbSchema, faqSchema } from '../lib/structuredData';
+import { PROMO } from '../data/promo';
+
+const VOUCHER_SHOP_URL = 'https://shop.prakunthaimassage.de/hamburg?gutschein=1';
 
 const pageTitle = "Massage Gutschein Hamburg | Prakun Thai Massage – ab 49 €";
 const pageDescription = "Gutschein Thai Massage Hamburg ab 49 € – 3 Jahre gültig, sofort digital zugesandt. Perfektes Geschenk für Geburtstag, Muttertag & Weihnachten. ★ 4,7/5 · Prakun Winterhude ✓ Jetzt bestellen!";
@@ -116,6 +119,64 @@ const allStructuredData = [localBusinessSchema, faqStructuredData, giftCardSchem
           <span>✓ Sofort per E-Mail</span>
           <span>✓ 4,7★ aus 1.000+ Bewertungen</span>
         </div>
+      </div>
+    </section>
+
+    <!-- Campaign: Zeit zu Zweit (couples voucher) – text and price come from src/data/promo.js -->
+    <section id="zeit-zu-zweit" aria-labelledby="zeit-zu-zweit-heading" class="relative overflow-hidden bg-[#1f1419] text-white py-16 md:py-20 scroll-mt-28">
+      <div aria-hidden="true" class="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#7B2958]/40 blur-3xl"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <p class="text-[#C4A77D] text-xs font-semibold uppercase tracking-[0.2em] mb-4">Geschenkidee zu Weihnachten</p>
+          <h2 id="zeit-zu-zweit-heading" class="text-3xl md:text-5xl font-bold leading-[1.05] mb-5">
+            Zeit zu Zweit <span class="font-light italic text-[#C4A77D]">verschenken.</span>
+          </h2>
+          <p class="text-lg text-white/75 mb-8 max-w-xl">
+            Zwei Massagen zur gleichen Zeit, im selben Raum – für Partner, Eltern oder die beste Freundin.
+            Jede Person wählt ihre eigene Behandlung, und Sie verschenken die gemeinsame Stunde.
+          </p>
+          <div class="flex items-end gap-4 mb-8">
+            <div>
+              <p class="text-sm text-white/60 mb-1">2 × 60 Min. Ganzkörpermassage</p>
+              <p class="text-5xl md:text-6xl font-bold tabular-nums">{PROMO.couplePrice} €</p>
+            </div>
+            <p class="pb-2 text-sm text-white/60">als Wertgutschein,<br />sofort per E-Mail</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href={VOUCHER_SHOP_URL} target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-[#7B2958] hover:bg-[#5C1E42] text-white font-semibold px-7 py-3.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4A77D]">
+              {PROMO.couplePrice}-€-Gutschein kaufen
+            </a>
+            <a href="/paarmassage-hamburg/"
+              class="inline-flex items-center gap-2 border border-white/30 hover:bg-white hover:text-[#1a1a1a] text-white font-semibold px-7 py-3.5 rounded-full transition-colors">
+              Mehr zur Paarmassage
+            </a>
+          </div>
+        </div>
+
+        <ol class="rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur-sm p-6 md:p-8 space-y-6">
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C4A77D] text-[#1a1a1a] font-bold">1</span>
+            <div>
+              <h3 class="font-semibold mb-1">Betrag {PROMO.couplePrice} € wählen</h3>
+              <p class="text-sm text-white/65">Im Gutschein-Shop „Wertgutschein“ öffnen und unter „Individuellen Betrag eingeben“ {PROMO.couplePrice} € eintragen.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C4A77D] text-[#1a1a1a] font-bold">2</span>
+            <div>
+              <h3 class="font-semibold mb-1">Persönliche Nachricht schreiben</h3>
+              <p class="text-sm text-white/65">Der Gutschein kommt sofort per E-Mail – auch noch an Heiligabend.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C4A77D] text-[#1a1a1a] font-bold">3</span>
+            <div>
+              <h3 class="font-semibold mb-1">Gemeinsamen Termin vereinbaren</h3>
+              <p class="text-sm text-white/65">Paarmassagen bitte telefonisch buchen: <a href="tel:+494022697033" class="text-[#C4A77D] hover:underline">040 22697033</a>. 3 Jahre gültig.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
