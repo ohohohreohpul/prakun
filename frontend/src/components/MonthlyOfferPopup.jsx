@@ -20,10 +20,11 @@ const OFFER = {
 
 const SCROLL_TRIGGER_RATIO = 0.4;
 const TIME_TRIGGER_MS = 15000;
-const SEEN_KEY = 'seenMonthlyOffer';
+export const MONTHLY_OFFER_SEEN_KEY = 'seenMonthlyOffer';
+const SEEN_KEY = MONTHLY_OFFER_SEEN_KEY;
 
 /** @returns {boolean} true while the offer's last day has not passed (local time). */
-const isOfferActive = () => {
+export const isMonthlyOfferActive = () => {
   const [year, month, day] = OFFER.validUntil.split('-').map(Number);
   return new Date() <= new Date(year, month - 1, day, 23, 59, 59);
 };
@@ -32,10 +33,11 @@ const MonthlyOfferPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (!isOfferActive() || sessionStorage.getItem(SEEN_KEY)) return undefined;
+    if (!isMonthlyOfferActive() || sessionStorage.getItem(SEEN_KEY)) return undefined;
 
     // Open only once the visitor has engaged (scrolled or stayed a while), never on first paint.
     const open = () => {
+      sessionStorage.setItem(SEEN_KEY, 'true');
       setIsOpen(true);
       cleanup();
     };
