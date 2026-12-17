@@ -7,8 +7,8 @@ export const servicesDetailed = {
     title: 'Teilkörpermassage',
     titleEn: 'Partial Body Massage',
     subtitle: 'Gezielte Entspannung für Ihre Problemzonen',
-    heroImage: '/service-teilkoerpermassage.jpg',
-    cardImage: '/service-teilkoerpermassage.jpg',
+    heroImage: '/img/service-teilkoerpermassage.webp',
+    cardImage: '/img/service-teilkoerpermassage-800.webp',
     duration: '20-60 min',
     priceFrom: 24,
     metaDescription: 'Verspannter Nacken, Rücken oder Schultern? Teilkörpermassage Hamburg ab 24 €. Zertifizierte Thai-Therapeuten in Winterhude. Flexibel 20–60 Min. ✓ Online buchen.',
@@ -46,8 +46,8 @@ Buchen Sie noch heute Ihren Termin und gönnen Sie Ihrem Körper die Aufmerksamk
     title: 'Ganzkörpermassage',
     titleEn: 'Full Body Massage',
     subtitle: 'Vollständige Entspannung von Kopf bis Fuß',
-    heroImage: '/service-ganzkoerpermassage.jpg',
-    cardImage: '/service-ganzkoerpermassage.jpg',
+    heroImage: '/img/service-ganzkoerpermassage.webp',
+    cardImage: '/img/service-ganzkoerpermassage-800.webp',
     duration: '45-120 min',
     priceFrom: 49,
     metaDescription: 'Ganzkörpermassage Hamburg ab 49 € – Vollentspannung von Kopf bis Fuß. 10+ Jahre Erfahrung, 4,7★ bei Google. Prakun Thai Massage Winterhude ✓ Buchen!',
@@ -85,8 +85,8 @@ Gönnen Sie sich die wohlverdiente Pause und buchen Sie noch heute Ihre Ganzkör
     title: 'Aromaöl-Massage',
     titleEn: 'Aroma Oil Massage',
     subtitle: 'Duftende Öle für Körper und Seele',
-    heroImage: '/service-aromaoel-massage.jpg',
-    cardImage: '/service-aromaoel-massage.jpg',
+    heroImage: '/img/service-aromaoel-massage.webp',
+    cardImage: '/img/service-aromaoel-massage-800.webp',
     duration: '30-120 min',
     priceFrom: 36,
     metaDescription: 'Aroma Massage Hamburg ab 36 € – Duftende Pflegeöle, 30–120 Min. Aromaöl-Massage bei Prakun Thai Massage Winterhude. 4,7★ Zertifiziert. ✓ Online buchen!',
@@ -125,8 +125,8 @@ Erleben Sie die transformative Kraft der Aromaöl-Massage bei Prakun Thai Massag
     title: 'Aromakerzen-Massage',
     titleEn: 'Aroma Candle Massage',
     subtitle: 'Luxuriöse Wärme aus geschmolzenem Kerzenöl',
-    heroImage: '/service-aromakerzen-massage.jpg',
-    cardImage: '/service-aromakerzen-massage.jpg',
+    heroImage: '/img/service-aromakerzen-massage.webp',
+    cardImage: '/img/service-aromakerzen-massage-800.webp',
     duration: '30-90 min',
     priceFrom: 37,
     metaDescription: 'Aromakerzen-Massage Hamburg ab 37 €. Luxuriöse Wärme aus geschmolzenem Kerzenöl – einzigartiges Wellness-Erlebnis. Prakun Winterhude ✓ Jetzt buchen.',
@@ -163,8 +163,8 @@ Gönnen Sie sich dieses außergewöhnliche Erlebnis bei Prakun Thai Massage – 
     title: 'Hot Stone Massage',
     titleEn: 'Hot Stone Massage',
     subtitle: 'Die Kraft heißer Lavasteine',
-    heroImage: '/service-hot-stone-massage.jpg',
-    cardImage: '/service-hot-stone-massage.jpg',
+    heroImage: '/img/service-hot-stone-massage.webp',
+    cardImage: '/img/service-hot-stone-massage-800.webp',
     duration: '45-120 min',
     priceFrom: 55,
     metaDescription: 'Hot Stone Massage Hamburg ab 55 € – Vulkanstein-Tiefenwärme löst Muskelverspannungen. 4,7★ Prakun Thai Massage Winterhude. Mo–Sa geöffnet ✓ Jetzt online buchen.',
@@ -224,8 +224,8 @@ Erleben Sie die transformative Kraft der Hot Stone Massage bei Prakun Thai Massa
     title: 'Kräuterstempel-Massage',
     titleEn: 'Herbal Stamp Massage',
     subtitle: 'Traditionelle Heilkräuter für Ihr Wohlbefinden',
-    heroImage: '/service-kraeuterstempel-massage.jpg',
-    cardImage: '/service-kraeuterstempel-massage.jpg',
+    heroImage: '/img/service-kraeuterstempel-massage.webp',
+    cardImage: '/img/service-kraeuterstempel-massage-800.webp',
     duration: '60-120 min',
     priceFrom: 75,
     metaDescription: 'Kräuterstempel-Massage Hamburg ab 75 €. Traditionelle Thai-Kräuter für tiefe Muskelentspannung & Wohlbefinden. Prakun Winterhude ✓ Jetzt Termin sichern.',
@@ -261,8 +261,8 @@ Entdecken Sie die wohltuende Wirkung der Kräuterstempel-Massage und erleben Sie
     title: 'Bambus-Massage',
     titleEn: 'Bamboo Massage',
     subtitle: 'Natürliche Kraft der Bambusstäbe',
-    heroImage: '/service-bambus-massage.jpg',
-    cardImage: '/service-bambus-massage.jpg',
+    heroImage: '/img/service-bambus-massage.webp',
+    cardImage: '/img/service-bambus-massage-800.webp',
     duration: '45-120 min',
     priceFrom: 55,
     metaDescription: 'Bambus-Massage Hamburg ab 55 €. Effektive Faszienbehandlung mit Bambusstäben gegen Verspannungen & Cellulite. Prakun Winterhude ✓ Online buchbar.',
@@ -299,8 +299,8 @@ Buchen Sie noch heute Ihre Bambus-Massage bei Prakun Thai Massage und erleben Si
     title: 'Lomi Lomi Massage',
     titleEn: 'Lomi Lomi Massage',
     subtitle: 'Hawaiianisches Lomi Lomi Nui Ritual',
-    heroImage: '/service-lomi-lomi-massage.jpg',
-    cardImage: '/service-lomi-lomi-massage.jpg',
+    heroImage: '/img/service-lomi-lomi-massage.webp',
+    cardImage: '/img/service-lomi-lomi-massage-800.webp',
     duration: '60-120 min',
     priceFrom: 72,
     metaDescription: 'Lomi Lomi Massage Hamburg ab 72 € – Hawaiianisches Heilritual. Fließende Wellen-Technik für Körper, Geist & Seele. 4,7★ Prakun Winterhude ✓ Online buchen!',
@@ -358,8 +358,8 @@ Erleben Sie die heilende Kraft der Lomi Lomi Nui Massage und lassen Sie sich von
     title: 'Ayurveda Abhyanga',
     titleEn: 'Ayurveda Abhyanga Massage',
     subtitle: 'Traditionelle indische Ölmassage',
-    heroImage: '/service-ayurveda-abhyanga.jpg',
-    cardImage: '/service-ayurveda-abhyanga.jpg',
+    heroImage: '/img/service-ayurveda-abhyanga.webp',
+    cardImage: '/img/service-ayurveda-abhyanga-800.webp',
     duration: '30-120 min',
     priceFrom: 42,
     metaDescription: 'Abhyanga Massage Hamburg ab 42 € – Ayurveda Öl-Ganzkörpermassage. Traditionelles indisches Kräuteröl-Ritual, 4,7★ zertifiziert. Prakun Winterhude ✓ Jetzt buchen.',
@@ -398,8 +398,8 @@ Entdecken Sie die transformative Kraft der ayurvedischen Ölmassage und gönnen 
     title: 'Schwangerschaftsmassage',
     titleEn: 'Pregnancy Massage',
     subtitle: 'Sanfte Pflege für werdende Mütter',
-    heroImage: '/service-schwangerschaftsmassage.jpg',
-    cardImage: '/service-schwangerschaftsmassage.jpg',
+    heroImage: '/img/service-schwangerschaftsmassage.webp',
+    cardImage: '/img/service-schwangerschaftsmassage-800.webp',
     duration: '45-120 min',
     priceFrom: 50,
     metaDescription: 'Schwangerschaftsmassage Hamburg ab 50 €. Sanft & sicher für werdende Mütter. Zertifizierte Therapeuten in Winterhude. ✓ Jetzt Termin vereinbaren.',
@@ -436,8 +436,8 @@ Bei Prakun Thai Massage am Winterhuder Weg in Hamburg schaffen wir eine warme, b
     title: 'Gesichtsmassage',
     titleEn: 'Face Massage',
     subtitle: 'Natürliche Ausstrahlung und Entspannung',
-    heroImage: '/service-gesichtsmassage.jpg',
-    cardImage: '/service-gesichtsmassage.jpg',
+    heroImage: '/img/service-gesichtsmassage.webp',
+    cardImage: '/img/service-gesichtsmassage-800.webp',
     duration: '30-60 min',
     priceFrom: 36,
     metaDescription: 'Gesichtsmassage Hamburg ab 36 €. Entspannende Behandlung für Gesicht, Kopf & Dekolleté – natürliche Ausstrahlung. Prakun Winterhude ✓ Jetzt buchen.',
@@ -471,8 +471,8 @@ Bei Prakun Thai Massage am Winterhuder Weg in Hamburg bieten wir Ihnen diese ent
     title: 'Fußmassage',
     titleEn: 'Foot Massage',
     subtitle: 'Reflexzonen-Behandlung für den ganzen Körper',
-    heroImage: '/service-fussmassage.jpg',
-    cardImage: '/service-fussmassage.jpg',
+    heroImage: '/img/service-fussmassage.webp',
+    cardImage: '/img/service-fussmassage-800.webp',
     duration: '30-60 min',
     priceFrom: 35,
     metaDescription: 'Fußmassage Hamburg ab 35 € – Thai Reflexzonenmassage für müde Füße & Beine. Wirkung auf den ganzen Körper. 4,7★ Prakun Winterhude ✓ Jetzt buchen.',
@@ -530,8 +530,8 @@ Gönnen Sie Ihren Füßen die Aufmerksamkeit, die sie verdienen – und erleben 
     title: 'Thai Warrior Massage',
     titleEn: 'Thai Warrior Massage',
     subtitle: 'Intensive Behandlung für aktive Menschen',
-    heroImage: '/service-thai-warrior-massage.jpg',
-    cardImage: '/service-thai-warrior-massage.jpg',
+    heroImage: '/img/service-thai-warrior-massage.webp',
+    cardImage: '/img/service-thai-warrior-massage-800.webp',
     duration: '60-120 min',
     priceFrom: 85,
     metaDescription: 'Thai Warrior Massage Hamburg ab 85 €. Intensive Tiefenmuskelbehandlung für Sportler & Aktive. Zertifizierte Thai-Therapeuten. Prakun Winterhude ✓ Buchen.',
@@ -655,31 +655,31 @@ export const benefits = [
     id: 1,
     title: "Erfahrung seit 2012",
     description: "Über 12 Jahre professionelle Thai-Massage Erfahrung im Herzen von Hamburg. Qualität, der Sie vertrauen können.",
-    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=564&h=720&fit=crop"
+    image: "/img/prakun-thai-massage-hamburg-behandlung-800.webp"
   },
   {
     id: 2,
     title: "Einfache Online-Buchung",
     description: "Buchen Sie Ihren Termin bequem online. In wenigen Klicks zu Ihrer wohlverdienten Auszeit.",
-    image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=564&h=720&fit=crop"
+    image: "/img/service-hot-stone-massage-800.webp"
   },
   {
     id: 3,
     title: "Zertifizierte Therapeuten",
     description: "Unsere ausgebildeten Masseure kombinieren traditionelle Techniken mit modernem Fachwissen.",
-    image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=564&h=720&fit=crop"
+    image: "/img/service-aromaoel-massage-800.webp"
   },
   {
     id: 4,
     title: "Wärme, Respekt & Sorgfalt",
     description: "Jede Behandlung wird mit Hingabe durchgeführt – für Ihr körperliches und seelisches Wohlbefinden.",
-    image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=564&h=720&fit=crop"
+    image: "/img/service-ganzkoerpermassage-800.webp"
   },
   {
     id: 5,
     title: "Zentrale Lage",
     description: "Direkt am Winterhuder Weg – einfach erreichbar mit öffentlichen Verkehrsmitteln.",
-    image: "https://images.unsplash.com/photo-1620733723572-11c53f73a416?w=564&h=720&fit=crop"
+    image: "/img/service-aromakerzen-massage-800.webp"
   }
 ];
 
@@ -692,7 +692,7 @@ export const studio = {
   hours: "Mo–Fr 10:00–20:00 · Sa 11:00–18:00 · So geschlossen",
   rating: 4.7,
   reviewCount: "1.000+",
-  image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=750&h=500&fit=crop"
+  image: "/img/service-hot-stone-massage-800.webp"
 };
 
 export const testimonials = [
@@ -727,45 +727,45 @@ export const giftProducts = [
     id: 1,
     title: "Aromaöl Ganzkörper",
     price: "60,00",
-    image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=640&h=820&fit=crop",
-    link: "/buchen"
+    image: "/img/service-ganzkoerpermassage-800.webp",
+    link: "/buchen/"
   },
   {
     id: 2,
     title: "Wellness Paket",
     price: "89,00",
-    image: "https://images.unsplash.com/photo-1620733723572-11c53f73a416?w=640&h=820&fit=crop",
-    link: "/buchen"
+    image: "/img/service-aromakerzen-massage-800.webp",
+    link: "/buchen/"
   },
   {
     id: 3,
     title: "Paar-Massage",
     price: "120,00",
-    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=640&h=820&fit=crop",
-    link: "/buchen",
+    image: "/img/prakun-thai-massage-hamburg-behandlung-800.webp",
+    link: "/buchen/",
     isNew: true
   },
   {
     id: 4,
     title: "Premium Verwöhnpaket",
     price: "150,00",
-    image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=640&h=820&fit=crop",
-    link: "/buchen",
+    image: "/img/service-aromaoel-massage-800.webp",
+    link: "/buchen/",
     isNew: true
   },
   {
     id: 5,
     title: "Hot Stone Paket",
     price: "99,00",
-    image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=640&h=820&fit=crop",
-    link: "/buchen"
+    image: "/img/service-hot-stone-massage-800.webp",
+    link: "/buchen/"
   },
   {
     id: 6,
     title: "Kräuterstempel Massage",
     price: "85,00",
-    image: "https://images.unsplash.com/photo-1591343395082-e120087004b4?w=640&h=820&fit=crop",
-    link: "/buchen"
+    image: "/img/service-kraeuterstempel-massage-800.webp",
+    link: "/buchen/"
   }
 ];
 

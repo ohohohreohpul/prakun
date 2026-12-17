@@ -3,26 +3,58 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, Gift } from 'lucide-react';
 import { Button } from './ui/button';
 
+/**
+ * The current offer. Update these fields for a new month or campaign.
+ * The popup stays hidden after `validUntil` (last day, inclusive), so an
+ * outdated offer never shows.
+ */
+const OFFER = {
+  label: 'Oktober 2026',
+  durationLine: '60 Minuten',
+  title: 'Ayurveda Abhyanga Ganzkörper Massage',
+  price: '67€',
+  comparePrice: '72€',
+  note: '(Nur Barzahlung oder PayPal)',
+  validUntil: '2026-10-31',
+};
+
+const SCROLL_TRIGGER_RATIO = 0.4;
+const TIME_TRIGGER_MS = 15000;
+const SEEN_KEY = 'seenMonthlyOffer';
+
+/** @returns {boolean} true while the offer's last day has not passed (local time). */
+const isOfferActive = () => {
+  const [year, month, day] = OFFER.validUntil.split('-').map(Number);
+  return new Date() <= new Date(year, month - 1, day, 23, 59, 59);
+};
+
 const MonthlyOfferPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    // Check if user has already seen the popup this session
-    const hasSeenPopup = sessionStorage.getItem('seenMonthlyOffer');
-    
-    if (!hasSeenPopup) {
-      // Show popup after 2 seconds
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 2000);
-      
-      return () => clearTimeout(timer);
+    if (!isOfferActive() || sessionStorage.getItem(SEEN_KEY)) return undefined;
+
+    // Open only once the visitor has engaged (scrolled or stayed a while), never on first paint.
+    const open = () => {
+      setIsOpen(true);
+      cleanup();
+    };
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= SCROLL_TRIGGER_RATIO) open();
+    };
+    const timer = setTimeout(open, TIME_TRIGGER_MS);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    function cleanup() {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
     }
+    return cleanup;
   }, []);
 
   const handleClose = () => {
     setIsOpen(false);
-    sessionStorage.setItem('seenMonthlyOffer', 'true');
+    sessionStorage.setItem(SEEN_KEY, 'true');
   };
 
   return (
@@ -46,12 +78,12 @@ const MonthlyOfferPopup = () => {
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
-            <div className="relative w-full max-w-lg overflow-hidden rounded-3xl shadow-2xl">
+            <div role="dialog" aria-modal="true" aria-label={`Angebot: ${OFFER.title}`} className="relative w-full max-w-lg overflow-hidden rounded-3xl shadow-2xl">
               {/* Background Image */}
               <div 
                 className="absolute inset-0 bg-cover bg-center"
                 style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=1000&fit=crop')`,
+                  backgroundImage: `url('/img/prakun-thai-massage-hamburg-behandlung-800.webp')`,
                 }}
               />
               
@@ -67,6 +99,7 @@ const MonthlyOfferPopup = () => {
                 {/* Close Button */}
                 <button
                   onClick={handleClose}
+                  aria-label="Angebot schließen"
                   className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white/80 hover:text-white"
                 >
                   <X className="h-5 w-5" />
@@ -77,7 +110,7 @@ const MonthlyOfferPopup = () => {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 }}
-                  src="https://customer-assets.emergentagent.com/job_newsoul-replica/artifacts/0gkkkubd_pklogo.png"
+                  src="/img/prakun-logo-lotus.webp"
                   alt="Prakun"
                   className="h-12 mx-auto mb-6 brightness-0 invert"
                 />
@@ -100,7 +133,7 @@ const MonthlyOfferPopup = () => {
                   transition={{ delay: 0.3 }}
                   className="text-[#C4A77D] text-lg font-medium mb-2"
                 >
-                  Oktober 2026
+                  {OFFER.label}
                 </motion.p>
 
                 {/* Main Offer */}
@@ -111,10 +144,10 @@ const MonthlyOfferPopup = () => {
                   className="mb-6"
                 >
                   <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                    60 Minuten
+                    {OFFER.durationLine}
                   </h2>
                   <h3 className="text-3xl md:text-4xl font-bold text-white italic">
-                    Ayurveda Abhyanga Ganzkörper Massage
+                    {OFFER.title}
                   </h3>
                 </motion.div>
 
@@ -127,8 +160,10 @@ const MonthlyOfferPopup = () => {
                 >
                   <p className="text-[#C4A77D] text-sm mb-1">nur</p>
                   <div className="flex items-center justify-center gap-3">
-                    <span className="text-6xl md:text-7xl font-bold text-white">67€</span>
-                    <span className="text-2xl md:text-3xl font-medium text-white/50 line-through">72€</span>
+                    <span className="text-6xl md:text-7xl font-bold text-white">{OFFER.price}</span>
+                    {OFFER.comparePrice && (
+                      <span className="text-2xl md:text-3xl font-medium text-white/50 line-through">{OFFER.comparePrice}</span>
+                    )}
                   </div>
 
                 </motion.div>
@@ -140,7 +175,7 @@ const MonthlyOfferPopup = () => {
                   transition={{ delay: 0.6 }}
                   className="text-[#C4A77D]/80 text-xs mb-8"
                 >
-                  (Nur Barzahlung oder PayPal)
+                  {OFFER.note}
                 </motion.p>
 
                 {/* Buttons */}

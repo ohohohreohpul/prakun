@@ -138,8 +138,8 @@ const Header = () => {
             className="lg:flex lg:justify-center"
           >
             <a href="/" className="flex items-center">
-              <img
-                src="https://customer-assets.emergentagent.com/job_newsoul-replica/artifacts/7xzy0yki_604e73fc94532bf2c5ad6522_logoo-p-500-1.png"
+              <img width="500" height="113" decoding="async"
+                src="/img/prakun-logo.webp"
                 alt="Prakun Thai Massage"
                 className="h-9 md:h-10 transition-all duration-300 brightness-0 invert"
               />
@@ -298,9 +298,9 @@ const Header = () => {
                 {/* Featured Service / CTA */}
                 <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
                   <div className="relative rounded-xl overflow-hidden mb-4 aspect-[4/3]">
-                    <img
-                      src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&h=300&fit=crop"
-                      alt="Featured Massage"
+                    <img loading="lazy" decoding="async"
+                      src="/img/service-hot-stone-massage-800.webp"
+                      alt="Hot Stone Massage bei Prakun Thai Massage Hamburg"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/30" />

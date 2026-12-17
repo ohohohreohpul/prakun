@@ -43,8 +43,8 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
             className="col-span-2"
           >
-            <img 
-              src="https://customer-assets.emergentagent.com/job_newsoul-replica/artifacts/7xzy0yki_604e73fc94532bf2c5ad6522_logoo-p-500-1.png" 
+            <img width="500" height="113" decoding="async" 
+              src="/img/prakun-logo.webp" 
               alt="Prakun Thai Massage" 
               className="h-14 mb-6 brightness-0 invert"
             />

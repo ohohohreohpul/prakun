@@ -42,8 +42,8 @@ const ServicesPage = () => {
       {/* Hero Section */}
       <section ref={heroRef} className="relative pt-24 pb-16 bg-[#1a1a1a]">
         <div className="absolute inset-0">
-          <img 
-            src="/prakun-thai-massage-hamburg-studio.jpg"
+          <img loading="lazy" decoding="async" 
+            src="/img/prakun-thai-massage-hamburg-studio.webp"
             alt="Wellness-Ambiente – Prakun Thai Massage Hamburg"
             className="w-full h-full object-cover opacity-30"
           />
@@ -106,7 +106,7 @@ const ServicesPage = () => {
                         <div className="bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/5 border border-[#E5E2DD] h-full hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                           {/* Image */}
                           <div className="relative h-48 overflow-hidden">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={service.cardImage || service.heroImage}
                               alt={service.title}
                               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

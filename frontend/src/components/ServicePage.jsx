@@ -300,7 +300,7 @@ const ServicePage = ({ slug }) => {
                     className="group block bg-white/70 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500"
                   >
                     <div className="relative h-48 overflow-hidden">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={relService.cardImage}
                         alt={relService.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

@@ -13,14 +13,16 @@ const pageDescription = "Paarmassage in Hamburg: zwei Massagen zur gleichen Zeit
 // Example combinations, priced from the live price list (2 × the 60-minute tier)
 const COUPLE_EXAMPLES = ['ganzkoerpermassage', 'aromaoel-massage', 'hot-stone-massage', 'lomi-lomi-massage'];
 const SIXTY_MIN = '60 min';
-const coupleRows = COUPLE_EXAMPLES
-  .map((slug) => servicesDetailed[slug])
-  .filter(Boolean)
-  .map((service) => {
-    const tier = service.pricing.find((p) => p.duration === SIXTY_MIN);
-    return tier ? { title: service.title, slug: service.slug, single: tier.price, couple: tier.price * 2 } : null;
-  })
-  .filter(Boolean);
+type ServiceSlug = keyof typeof servicesDetailed;
+interface CoupleRow { title: string; slug: string; single: number; couple: number }
+const sixtyMinutePrice = (slug: ServiceSlug): number =>
+  servicesDetailed[slug].pricing.find((p: { duration: string }) => p.duration === SIXTY_MIN)?.price ?? 0;
+const coupleRows: CoupleRow[] = (COUPLE_EXAMPLES as ServiceSlug[])
+  .filter((slug) => servicesDetailed[slug] && sixtyMinutePrice(slug) > 0)
+  .map((slug) => {
+    const single = sixtyMinutePrice(slug);
+    return { title: servicesDetailed[slug].title, slug: servicesDetailed[slug].slug, single, couple: single * 2 };
+  });
 const cheapestCouple = Math.min(...coupleRows.map((row) => row.couple));
 
 const faqItems = [
@@ -34,7 +36,7 @@ const faqItems = [
   },
   {
     question: "Was kostet eine Paarmassage in Hamburg?",
-    answer: `Bei Prakun zahlen Sie für eine Paarmassage einfach die zwei gewählten Behandlungen: 2 × 60 Minuten Ganzkörpermassage kosten ${2 * servicesDetailed['ganzkoerpermassage'].pricing.find((p) => p.duration === SIXTY_MIN).price} €, 2 × 60 Minuten Hot Stone ${2 * servicesDetailed['hot-stone-massage'].pricing.find((p) => p.duration === SIXTY_MIN).price} €. Es gibt keinen Aufpreis für den gemeinsamen Termin.`
+    answer: `Bei Prakun zahlen Sie für eine Paarmassage einfach die zwei gewählten Behandlungen: 2 × 60 Minuten Ganzkörpermassage kosten ${2 * sixtyMinutePrice('ganzkoerpermassage')} €, 2 × 60 Minuten Hot Stone ${2 * sixtyMinutePrice('hot-stone-massage')} €. Es gibt keinen Aufpreis für den gemeinsamen Termin.`
   },
   {
     question: "Wie buche ich eine Paarmassage bei Prakun?",

@@ -113,7 +113,7 @@ const ServiceCards = () => {
                     <div className="relative rounded-2xl overflow-hidden bg-[#2a2a2a] border border-white/10 hover:border-[#C4A77D]/30 transition-all duration-500">
                       {/* Image */}
                       <div className="relative h-44 overflow-hidden">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={service.cardImage}
                           alt={service.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

@@ -15,7 +15,7 @@ const LymphaticSection = () => {
         transition={{ duration: 1.5, ease: 'easeOut' }}
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920&h=1080&fit=crop')`,
+          backgroundImage: `url('/img/prakun-thai-massage-hamburg-behandlung.webp')`,
         }}
       >
         <div className="absolute inset-0 bg-[#1a1a1a]/60" />

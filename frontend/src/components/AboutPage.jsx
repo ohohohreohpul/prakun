@@ -42,8 +42,8 @@ const AboutPage = () => {
       {/* Hero Section */}
       <section ref={heroRef} className="relative pt-24 pb-20 bg-[#1a1a1a] overflow-hidden">
         <div className="absolute inset-0">
-          <img 
-            src="/prakun-thai-massage-hamburg-studio.jpg"
+          <img loading="lazy" decoding="async" 
+            src="/img/prakun-thai-massage-hamburg-studio.webp"
             alt="Wellness-Ambiente – Prakun Thai Massage Hamburg"
             className="w-full h-full object-cover opacity-30"
           />
@@ -99,8 +99,8 @@ const AboutPage = () => {
               className="relative"
             >
               <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/10">
-                <img 
-                  src="/prakun-thai-massage-hamburg-behandlung.jpg"
+                <img loading="lazy" decoding="async" 
+                  src="/img/prakun-thai-massage-hamburg-behandlung.webp"
                   alt="Thai-Massage – Prakun Thai Massage Hamburg"
                   className="w-full h-[500px] object-cover"
                 />

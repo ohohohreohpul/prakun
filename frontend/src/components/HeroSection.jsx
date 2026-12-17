@@ -10,10 +10,12 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image with Parallax Effect */}
       <motion.img
-        src="/prakun-thai-massage-hamburg-behandlung.jpg"
+        src="/img/prakun-thai-massage-hamburg-behandlung.webp"
+        srcSet="/img/prakun-thai-massage-hamburg-behandlung-800.webp 800w, /img/prakun-thai-massage-hamburg-behandlung.webp 1600w"
+        sizes="100vw"
         alt="Thai-Massage – Prakun Thai Massage Hamburg"
-        width={2048}
-        height={2048}
+        width={1600}
+        height={1600}
         fetchPriority="high"
         initial={{ scale: 1.1 }}
         animate={{ scale: 1 }}
@@ -143,7 +145,7 @@ const HeroSection = () => {
           <div className="relative w-72 lg:w-80 rounded-2xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl shadow-black/20 transition-all duration-500 group-hover:scale-105 group-hover:shadow-3xl">
             {/* Video Thumbnail */}
             <div className="relative aspect-video">
-              <img
+              <img loading="lazy" decoding="async"
                 src="https://img.youtube.com/vi/nqk8C9vqN_E/maxresdefault.jpg"
                 alt="Studio Tour"
                 className="w-full h-full object-cover"
