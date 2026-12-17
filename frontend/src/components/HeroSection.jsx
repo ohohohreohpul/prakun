@@ -1,10 +1,14 @@
-import { useState } from 'react';
-import { Star, ChevronDown, Play, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Star, ChevronDown, Play, X, Gift, ArrowRight } from 'lucide-react';
+import { PROMO, isPromoActive } from '../data/promo';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from './ui/button';
 
 const HeroSection = () => {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  // Decided after mount so the static HTML and the visitor's date never disagree.
+  const [isGiftPromoActive, setIsGiftPromoActive] = useState(false);
+  useEffect(() => setIsGiftPromoActive(isPromoActive()), []);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -87,19 +91,32 @@ const HeroSection = () => {
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
               </Button>
             </a>
-            <a 
-              href="https://shop.prakunthaimassage.de/hamburg" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
+            <a href="/gutscheine/">
               <Button
                 variant="outline"
-                className="group border-white/30 bg-white/10 backdrop-blur-sm text-white hover:bg-white hover:text-[#2B2B2B] text-base px-8 py-6 rounded-full font-medium transition-all duration-500 hover:shadow-2xl hover:-translate-y-1"
+                className="group border-[#C4A77D]/50 bg-white/10 backdrop-blur-sm text-white hover:bg-white hover:text-[#2B2B2B] text-base px-8 py-6 rounded-full font-medium transition-all duration-500 hover:shadow-2xl hover:-translate-y-1"
               >
-                Gutscheine kaufen
+                <Gift className="mr-2 h-5 w-5 text-[#C4A77D] transition-colors group-hover:text-[#7B2958]" aria-hidden="true" />
+                Gutschein verschenken
               </Button>
             </a>
           </motion.div>
+
+          {isGiftPromoActive && (
+            <motion.a
+              href={PROMO.href}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1 }}
+              className="group mt-5 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
+            >
+              <span className="hidden sm:inline text-[#C4A77D] font-semibold">Geschenk für Ihre Liebsten:</span>
+              <span className="underline decoration-white/30 underline-offset-4 group-hover:decoration-white">
+                {PROMO.titleShort} – {PROMO.detailShort}
+              </span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </motion.a>
+          )}
         </div>
       </div>
 
