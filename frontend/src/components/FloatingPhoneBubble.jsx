@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Phone } from 'lucide-react';
+import GiftSlideIn from './GiftSlideIn';
 
 const FloatingPhoneBubble = ({ phoneNumber = "040 22697033" }) => {
   const formattedPhone = phoneNumber.replace(/\s/g, '');
 
   return (
+    <>
+    <GiftSlideIn />
     <div className="fixed bottom-6 right-6 z-50">
       <motion.a
         href={`tel:${formattedPhone}`}
@@ -45,6 +48,7 @@ const FloatingPhoneBubble = ({ phoneNumber = "040 22697033" }) => {
       {/* Subtle glow effect */}
       <div className="absolute inset-0 -z-10 rounded-xl bg-[#7B2958]/20 blur-xl opacity-50"></div>
     </div>
+    </>
   );
 };
 
