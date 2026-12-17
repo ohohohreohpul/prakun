@@ -9,13 +9,13 @@ import { Button } from './ui/button';
  * outdated offer never shows.
  */
 const OFFER = {
-  label: 'Oktober 2026',
+  label: 'Dezember 2026',
   durationLine: '60 Minuten',
   title: 'Ayurveda Abhyanga Ganzkörper Massage',
   price: '67€',
   comparePrice: '72€',
   note: '(Nur Barzahlung oder PayPal)',
-  validUntil: '2026-10-31',
+  validUntil: '2026-12-31',
 };
 
 const SCROLL_TRIGGER_RATIO = 0.4;
