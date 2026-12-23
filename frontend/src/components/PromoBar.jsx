@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Gift, X, ArrowRight } from 'lucide-react';
+import { currentSpecialHours, formatSpecialHoursShort } from '../data/specialHours';
 import { PROMO, PROMO_BAR_HEIGHT } from '../data/promo';
 
 /**
@@ -6,7 +8,15 @@ import { PROMO, PROMO_BAR_HEIGHT } from '../data/promo';
  * scrolls away; the fixed header is offset by the parent (Header).
  * @param {{ onClose: () => void }} props
  */
-const PromoBar = ({ onClose }) => (
+const PromoBar = ({ onClose }) => {
+  // On holidays the eyebrow carries the special opening hours instead of the campaign label.
+  const [eyebrow, setEyebrow] = useState(PROMO.eyebrow);
+  useEffect(() => {
+    const [today] = currentSpecialHours();
+    if (today) setEyebrow(formatSpecialHoursShort(today));
+  }, []);
+
+  return (
   <div
     role="region"
     aria-label="Aktuelles Angebot"
@@ -19,7 +29,7 @@ const PromoBar = ({ onClose }) => (
     >
       <Gift className="h-4 w-4 shrink-0 text-[#C4A77D]" aria-hidden="true" />
       <span className="hidden md:inline text-[#C4A77D] text-xs font-semibold uppercase tracking-[0.18em]">
-        {PROMO.eyebrow}
+        {eyebrow}
       </span>
       <span className="hidden md:inline h-1 w-1 rounded-full bg-[#C4A77D]/70" aria-hidden="true" />
       <span className="hidden sm:inline font-semibold truncate">{PROMO.title}</span>
@@ -40,6 +50,7 @@ const PromoBar = ({ onClose }) => (
       <X className="h-4 w-4" />
     </button>
   </div>
-);
+  );
+};
 
 export default PromoBar;
