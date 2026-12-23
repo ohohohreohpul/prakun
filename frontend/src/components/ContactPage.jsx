@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
 import { Button } from './ui/button';
+import { currentSpecialHours, formatSpecialHours } from '../data/specialHours';
 
 const contactInfo = [
   {
@@ -34,6 +35,9 @@ const ContactPage = () => {
   const formRef = useRef(null);
   const isHeroInView = useInView(heroRef, { once: true });
   const isFormInView = useInView(formRef, { once: true, margin: '-100px' });
+  // Holiday hours depend on today's date, so they are set after mount (the page itself is static).
+  const [specialHours, setSpecialHours] = useState([]);
+  useEffect(() => setSpecialHours(currentSpecialHours()), []);
   
   const [formData, setFormData] = useState({
     name: '',
@@ -114,6 +118,9 @@ const ContactPage = () => {
                     <h3 className="font-bold text-[#2B2B2B] mb-2">{item.title}</h3>
                     {item.lines.map((line, i) => (
                       <p key={i} className="text-[#666666] text-sm">{line}</p>
+                    ))}
+                    {item.icon === Clock && specialHours.map((entry) => (
+                      <p key={entry.date} className="mt-2 text-sm font-semibold text-[#7B2958]">{formatSpecialHours(entry)}</p>
                     ))}
                   </div>
                 )}

@@ -4,6 +4,7 @@
 // ============================================================
 
 import { servicesDetailed } from '../data/mockData';
+import { SPECIAL_HOURS } from '../data/specialHours';
 
 export const SITE_URL = "https://www.prakunthaimassage.de";
 export const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -117,7 +118,14 @@ export const localBusinessSchema = {
       "dayOfWeek": ["Saturday"],
       "opens": "11:00",
       "closes": "18:00"
-    }
+    },
+    ...SPECIAL_HOURS.map((entry) => ({
+      "@type": "OpeningHoursSpecification",
+      "validFrom": entry.date,
+      "validThrough": entry.date,
+      "opens": entry.opens,
+      "closes": entry.closes
+    }))
   ],
   "knowsAbout": [
     "Thai Massage",
