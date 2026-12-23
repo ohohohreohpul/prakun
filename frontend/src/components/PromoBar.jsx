@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Gift, X, ArrowRight } from 'lucide-react';
+import { Clock, Gift, X, ArrowRight } from 'lucide-react';
 import { currentSpecialHours, formatSpecialHoursShort } from '../data/specialHours';
 import { PROMO, PROMO_BAR_HEIGHT } from '../data/promo';
 
@@ -9,17 +9,17 @@ import { PROMO, PROMO_BAR_HEIGHT } from '../data/promo';
  * @param {{ onClose: () => void }} props
  */
 const PromoBar = ({ onClose }) => {
-  // On holidays the eyebrow carries the special opening hours instead of the campaign label.
-  const [eyebrow, setEyebrow] = useState(PROMO.eyebrow);
+  // Around a holiday the bar announces the special opening hours first (all screen sizes).
+  const [holiday, setHoliday] = useState(null);
   useEffect(() => {
-    const [today] = currentSpecialHours();
-    if (today) setEyebrow(formatSpecialHoursShort(today));
+    const [entry] = currentSpecialHours();
+    if (entry) setHoliday(entry);
   }, []);
 
   return (
   <div
     role="region"
-    aria-label="Aktuelles Angebot"
+    aria-label={holiday ? 'Öffnungszeiten' : 'Aktuelles Angebot'}
     style={{ height: PROMO_BAR_HEIGHT }}
     className="relative z-[60] flex items-center bg-gradient-to-r from-[#5C1E42] via-[#7B2958] to-[#5C1E42] text-white border-b border-[#C4A77D]/40"
   >
@@ -27,9 +27,18 @@ const PromoBar = ({ onClose }) => {
       href={PROMO.href}
       className="group flex-1 h-full flex items-center justify-center gap-2 sm:gap-3 px-10 text-[13px] sm:text-sm min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C4A77D]"
     >
+      {holiday ? (
+        <>
+          <Clock className="h-4 w-4 shrink-0 text-[#C4A77D]" aria-hidden="true" />
+          <span className="font-semibold whitespace-nowrap">{formatSpecialHoursShort(holiday)} geöffnet</span>
+          <span className="hidden sm:inline h-1 w-1 rounded-full bg-[#C4A77D]/70" aria-hidden="true" />
+          <span className="hidden sm:inline text-white/75 truncate">Last-Minute: {PROMO.detail}</span>
+        </>
+      ) : (
+      <>
       <Gift className="h-4 w-4 shrink-0 text-[#C4A77D]" aria-hidden="true" />
       <span className="hidden md:inline text-[#C4A77D] text-xs font-semibold uppercase tracking-[0.18em]">
-        {eyebrow}
+        {PROMO.eyebrow}
       </span>
       <span className="hidden md:inline h-1 w-1 rounded-full bg-[#C4A77D]/70" aria-hidden="true" />
       <span className="hidden sm:inline font-semibold truncate">{PROMO.title}</span>
@@ -40,6 +49,8 @@ const PromoBar = ({ onClose }) => {
         {PROMO.ctaLabel}
         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </span>
+      </>
+      )}
     </a>
     <button
       type="button"
